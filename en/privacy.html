@@ -4,7 +4,7 @@ lang: en
 nav: privacy
 alternate: /privacidad.html
 title: Privacy Policy
-description: "What %APP% does with the traffic it captures, the local VPN, the certificate and permissions. No accounts, no server, no analytics."
+description: "What %APP% does with the traffic it captures, the local VPN, the certificate and permissions. No accounts, no analytics, no ads."
 ---
 {%- assign app = site.app.name -%}
 {%- assign pro = site.app.pro -%}
@@ -20,9 +20,10 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
 
     <p class="lede">
       {{ app }} reads the traffic of the apps on your device to show it to you, and that
-      traffic <strong>never leaves your device</strong>. There are no accounts, no server
-      of ours, and the app has no analytics or ads. This document explains it in detail,
-      including the two things that do touch the internet.
+      traffic <strong>never leaves your device</strong>. There are no accounts, the app
+      has no analytics or ads, and the only thing that reaches our server is your {{ pro }}
+      purchase, if you make one. This document explains it in detail, including what does
+      touch the internet.
     </p>
 
     <nav class="toc" aria-label="Contents">
@@ -62,7 +63,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
       <p>To say it before anything else, {{ app }} does <strong>not</strong>:</p>
       <ul>
         <li>ask for sign-up, email, phone number or password: there are no user accounts;</li>
-        <li>send captured traffic, your rules or your exports to any server of ours: we have none;</li>
+        <li>send captured traffic, your rules or your exports to any server of ours;</li>
         <li>include analytics, advertising or attribution SDKs, or use advertising identifiers (no IDFA, no iOS tracking prompt);</li>
         <li>read your location, contacts, photos, camera or microphone;</li>
         <li>sell, rent or hand over data to anyone.</li>
@@ -195,18 +196,32 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
     <section id="purchases">
       <h2>10. Purchases</h2>
       <p>
-        If you buy {{ pro }}, the transaction is processed entirely by <strong>Apple</strong>
-        or <strong>Google</strong>. We never see your name, email or payment details: the
-        store tells the app whether Pro is active, and nothing else. That data is handled by
-        the store you paid in.
+        If you buy {{ pro }}, payment is processed entirely by <strong>Apple</strong> or
+        <strong>Google</strong>. We never see your name, email or payment details; that data
+        is handled by the store you paid in.
+      </p>
+      <p>
+        To validate the subscription and receive its renewals and refunds, when you buy or
+        restore {{ pro }} the app sends our apps server (the shared backend of
+        {{ co.name }}):
+      </p>
+      <ul>
+        <li>the store's <strong>purchase receipt</strong> (on Android, the Google Play purchase token) and the product bought;</li>
+        <li>an <strong>anonymous guest identifier</strong> the app creates to link the purchase; it carries no name, email or store account data;</li>
+        <li>the device's <strong>country</strong> and the app version.</li>
+      </ul>
+      <p>
+        Our server checks that receipt with the store to confirm it is valid. If you don't
+        buy {{ pro }}, the app sends none of this.
       </p>
     </section>
 
     <section id="sharing">
       <h2>11. Who it is shared with</h2>
       <p>
-        No one, on our initiative. The only third parties involved are those already named:
-        Apple or Google for purchases and the operating system, and Cloudflare if you run the
+        No one: we do not sell or hand over the purchase data in section 10. The only third
+        parties involved are those already named: Apple or Google for purchases (whom our
+        server asks to check the receipt) and the operating system, and Cloudflare if you run the
         speed test. We use no ad networks, analytics SDKs or additional third-party services.
       </p>
     </section>
@@ -215,7 +230,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
       <h2>12. How long it is kept</h2>
       <ul>
         <li><strong>Traffic, rules and crash reports:</strong> on your device, until you delete them or uninstall the app.</li>
-        <li><strong>On our systems:</strong> nothing, because nothing reaches them. If you email support, we keep the email as long as needed to help you.</li>
+        <li><strong>On our systems:</strong> only the purchase data in section 10, while the subscription is active and for as long as legal and accounting obligations require. To ask us to delete it, email {{ co.email }}. If you email support, we keep the email as long as needed to help you.</li>
       </ul>
     </section>
 
