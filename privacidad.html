@@ -4,7 +4,7 @@ lang: es
 nav: privacy
 alternate: /en/privacy.html
 title: Política de privacidad
-description: "Qué hace %APP% con el tráfico que captura, la VPN local, el certificado y los permisos. Sin cuentas, sin servidor y sin analítica."
+description: "Qué hace %APP% con el tráfico que captura, la VPN local, el certificado y los permisos. Sin cuentas, sin analítica y sin publicidad."
 ---
 {%- assign app = site.app.name -%}
 {%- assign pro = site.app.pro -%}
@@ -20,9 +20,10 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
 
     <p class="lede">
       {{ app }} lee el tráfico de las apps de tu dispositivo para enseñártelo, y ese
-      tráfico <strong>no sale nunca de tu dispositivo</strong>. No hay cuentas, no hay
-      servidor nuestro y la app no lleva analítica ni publicidad. Este documento lo
-      cuenta con detalle, incluidas las dos cosas que sí tocan internet.
+      tráfico <strong>no sale nunca de tu dispositivo</strong>. No hay cuentas, la app no
+      lleva analítica ni publicidad, y a nuestro servidor sólo llega la compra de
+      {{ pro }}, si la haces. Este documento lo cuenta con detalle, incluido lo que sí
+      toca internet.
     </p>
 
     <nav class="toc" aria-label="Contenido">
@@ -63,7 +64,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
       <p>Para que quede dicho antes que nada, {{ app }} <strong>no</strong>:</p>
       <ul>
         <li>pide registro, correo, teléfono ni contraseña: no hay cuentas de usuario;</li>
-        <li>manda el tráfico capturado, tus reglas ni tus exportaciones a ningún servidor nuestro: no tenemos ninguno;</li>
+        <li>manda el tráfico capturado, tus reglas ni tus exportaciones a ningún servidor nuestro;</li>
         <li>lleva SDK de analítica, de publicidad ni de atribución, ni usa identificadores publicitarios (no hay IDFA ni aviso de rastreo de iOS);</li>
         <li>lee tu ubicación, tus contactos, tus fotos, tu cámara ni tu micrófono;</li>
         <li>vende, alquila ni cede datos a nadie.</li>
@@ -197,19 +198,33 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
     <section id="compras">
       <h2>10. Compras</h2>
       <p>
-        Si compras {{ pro }}, la transacción la procesan íntegramente
-        <strong>Apple</strong> o <strong>Google</strong>. Nosotros no vemos tu nombre, tu
-        correo ni tus datos de pago: la tienda le dice a la app si Pro está activo, y nada
-        más. El tratamiento de esos datos corresponde a la tienda donde pagaste.
+        Si compras {{ pro }}, el pago lo procesan íntegramente <strong>Apple</strong> o
+        <strong>Google</strong>. Nosotros no vemos tu nombre, tu correo ni tus datos de
+        pago; su tratamiento corresponde a la tienda donde pagaste.
+      </p>
+      <p>
+        Para validar la suscripción y recibir sus renovaciones y reembolsos, al comprar o
+        restaurar {{ pro }} la app envía a nuestro servidor de apps (el backend común de
+        {{ co.name }}):
+      </p>
+      <ul>
+        <li>el <strong>comprobante de compra</strong> que da la tienda (en Android, el token de compra de Google Play) y el producto comprado;</li>
+        <li>un <strong>identificador de invitado anónimo</strong>, que la app crea para asociar la compra; no lleva tu nombre, tu correo ni datos de la tienda;</li>
+        <li>el <strong>país</strong> del dispositivo y la versión de la app.</li>
+      </ul>
+      <p>
+        Nuestro servidor consulta ese comprobante con la tienda para confirmar que es
+        válido. Si no compras {{ pro }}, la app no envía nada de esto.
       </p>
     </section>
 
     <section id="terceros">
       <h2>11. Con quién se comparte</h2>
       <p>
-        Con nadie por iniciativa nuestra. Los únicos terceros que intervienen son los ya
-        nombrados: Apple o Google por la compra y el sistema operativo, y Cloudflare si
-        lanzas la prueba de velocidad. No usamos redes publicitarias, SDK de analítica ni
+        Con nadie: no vendemos ni cedemos los datos de compra del punto 10. Los únicos
+        terceros que intervienen son los ya nombrados: Apple o Google por la compra (a
+        quienes nuestro servidor consulta el comprobante) y el sistema operativo, y
+        Cloudflare si lanzas la prueba de velocidad. No usamos redes publicitarias, SDK de analítica ni
         servicios de terceros adicionales.
       </p>
     </section>
@@ -218,7 +233,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
       <h2>12. Cuánto se conserva</h2>
       <ul>
         <li><strong>El tráfico, las reglas y los informes de fallo:</strong> en tu dispositivo, hasta que los borres o desinstales la app.</li>
-        <li><strong>En nuestros sistemas:</strong> nada, porque nada llega a ellos. Si nos escribes a soporte, conservamos el correo el tiempo necesario para atenderte.</li>
+        <li><strong>En nuestros sistemas:</strong> sólo los datos de compra del punto 10, mientras la suscripción esté vigente y el tiempo que exijan las obligaciones legales y contables. Para pedir que los borremos, escríbenos a {{ co.email }}. Si nos escribes a soporte, conservamos el correo el tiempo necesario para atenderte.</li>
       </ul>
     </section>
 
