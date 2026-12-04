@@ -1,0 +1,148 @@
+# Las nueve herramientas del abanico de la portada, en el orden en que se abren.
+# La quinta (la del centro) es la protagonista: sale en rojo y levantada.
+# ⚠️ Deben ser nueve (impar, para que haya centro). Los textos copian la ayuda de
+# las apps (strings help_* de Android). La ilustración de cada una está en
+# _includes/tool-art/<id>.svg; sus datos son de ejemplo.
+#   rules: gratis sólo las primeras reglas (free_tier.yml) · pro: sólo con Pro
+
+- id: block
+  name: Block List
+  rules: true
+  es:
+    kicker: 'RED · 403'
+    short: 'Corta la conexión o contesta con un error lo que elijas.'
+    what: 'Corta la conexión o contesta con un error para lo que case con una regla. La petición no llega al servidor.'
+    when: 'Para ver cómo se porta tu app cuando algo falla: una pantalla que no enseña su spinner, un reintento que se queda en bucle, un error que el usuario lee en inglés.'
+    example: 'https://api.example.com/v1/perfil → Contestar 403. La pantalla de perfil enseña ahora qué hace con una sesión caducada.'
+  en:
+    kicker: 'NETWORK · 403'
+    short: 'Cuts the connection or answers with an error, whichever you pick.'
+    what: 'Drops the connection or answers with an error for whatever matches a rule. The request never reaches the server.'
+    when: 'To see how your app behaves when something fails: a screen that never shows its spinner, a retry that loops forever, an error the user reads in English.'
+    example: 'https://api.example.com/v1/profile → Answer 403. The profile screen now shows what it does with a session that expired.'
+
+- id: dns
+  name: DNS Spoofing
+  rules: true
+  es:
+    kicker: 'RUTA · HOST'
+    short: 'Manda un dominio a otra dirección IP.'
+    what: 'Manda un dominio a otra dirección. La app sigue pidiendo el mismo host y la conexión va a otro sitio.'
+    when: 'Para apuntar producción a tu máquina sin tocar una línea de la app, o para reproducir qué pasa cuando un CDN contesta desde otra región.'
+    example: 'api.example.com → 192.168.1.40. La app cree que habla con producción y habla con tu portátil.'
+  en:
+    kicker: 'ROUTING · HOST'
+    short: 'Sends a domain to another IP address.'
+    what: 'Points a domain at a different address. The app keeps asking for the same host and the connection goes somewhere else.'
+    when: 'To point production at your machine without touching a line of the app, or to reproduce what happens when a CDN answers from another region.'
+    example: 'api.example.com → 192.168.1.40. The app thinks it is talking to production and it is talking to your laptop.'
+
+- id: network
+  name: Network Conditions
+  rules: true
+  es:
+    kicker: 'RED · 3G'
+    short: 'Empeora la red a propósito: retardo y ancho de banda.'
+    what: 'Empeora la red a propósito: un retraso antes de que empiece la respuesta y un tope de a qué velocidad llega.'
+    when: 'Tu app se prueba siempre con la wifi de la oficina, que es la que nadie tiene. Esto es lo que saca el spinner que nadie había visto, el timeout mal puesto y la pantalla que se queda a medias.'
+    example: '800 ms · 50 KB/s es un 3G de los malos.'
+  en:
+    kicker: 'NETWORK · 3G'
+    short: 'Makes the network worse on purpose: delay and bandwidth.'
+    what: 'Makes the network worse on purpose: a delay before the answer starts and a cap on how fast it arrives.'
+    when: 'Your app is always tested on office wifi, which is the one nobody has. This is what brings out the spinner nobody had seen, the timeout set too low and the screen that stays half drawn.'
+    example: '800 ms · 50 KB/s is a bad 3G.'
+
+- id: breakpoint
+  name: Breakpoint
+  rules: true
+  es:
+    kicker: 'DEBUG · EN VIVO'
+    short: 'Para el tráfico para que lo mires antes de que siga.'
+    what: 'Para una petición antes de que salga —o su respuesta antes de que llegue— y te deja editarla a mano.'
+    when: 'Para lo puntual que no merece una regla: cambiar un campo, probar un valor que el backend rechaza, ver qué hace la app con un cuerpo que no cuadra del todo.'
+    example: 'La conexión espera mientras editas. Si no contestas en dos minutos, sigue sin cambios.'
+  en:
+    kicker: 'DEBUG · LIVE'
+    short: 'Pauses traffic so you can look at it before it goes on.'
+    what: 'Stops a request before it leaves —or its answer before it arrives— and lets you edit it by hand.'
+    when: 'For the one-off you cannot write as a rule: change a single field, try a value the backend refuses, see what the app does with a body that is not quite right.'
+    example: 'The connection waits while you edit. If you do not answer within two minutes, it goes on unchanged.'
+
+- id: inspector
+  name: Inspector
+  es:
+    kicker: 'CAPTURA · HTTPS'
+    short: 'Método, URL, cabeceras, cuerpos y tiempos de cada petición, con JSON legible y búsqueda.'
+    what: 'Cada llamada entera: método, URL, cabeceras, cuerpos y tiempos de lo que sale de tus apps.'
+    when: 'Para saber qué manda de verdad la app que estás construyendo, sin ordenador al lado.'
+    example: 'JSON legible y búsqueda. HTTPS se descifra sólo en los dominios que tú pongas en la lista.'
+  en:
+    kicker: 'CAPTURE · HTTPS'
+    short: 'Method, URL, headers, bodies and timings of every request, with readable JSON and search.'
+    what: 'Every call in full: method, URL, headers, bodies and timings of what your apps send.'
+    when: 'To know what the app you are building really sends, with no computer next to you.'
+    example: 'Readable JSON and search. HTTPS is decrypted only for the domains you put on the list.'
+
+- id: mock
+  name: Mock Local
+  rules: true
+  es:
+    kicker: 'MOCK · LOCAL'
+    short: 'Contesta con lo que tú escribas. La petición no sale del teléfono.'
+    what: 'Las peticiones que casen se contestan aquí mismo: EasyProxy fabrica la respuesta y la petición no sale del teléfono.'
+    when: 'Para probar lo que todavía no existe —una lista vacía, un 500, un campo que el backend aún no manda— sin depender de nadie.'
+    example: 'GET /v1/perfil → 200 con el JSON que tú escribas.'
+  en:
+    kicker: 'MOCK · LOCAL'
+    short: 'Answers with whatever you write. The request never leaves the phone.'
+    what: 'Requests that match are answered right here: EasyProxy builds the response and the request never leaves the phone.'
+    when: 'For what does not exist yet —an empty list, a 500, a field the backend has not shipped— without depending on anyone.'
+    example: 'GET /v1/profile → 200 with the JSON you write.'
+
+- id: rewrite
+  name: Rewrite
+  rules: true
+  es:
+    kicker: 'REGLA · AL VUELO'
+    short: 'Cambia lo que sale y lo que vuelve sin cortar nada.'
+    what: 'Cambia cabeceras o cuerpo por el camino, siguiendo una regla. A diferencia de un breakpoint, ocurre siempre y sin parar nada.'
+    when: 'Para añadir una cabecera que tu build no manda, forzar un flag, o tapar un token antes de compartir una captura.'
+    example: 'Añadir X-Debug: 1 a todo lo que va a tu API, sin tocar la app.'
+  en:
+    kicker: 'RULE · ON THE FLY'
+    short: 'Changes what goes out and what comes back without cutting anything.'
+    what: 'Changes headers or body on the way, following a rule. Unlike a breakpoint, it happens every time and without stopping anything.'
+    when: 'To add a header your build does not send, force a feature flag, or hide a token before sharing a capture.'
+    example: 'Add X-Debug: 1 to everything going to your API, without touching the app.'
+
+- id: scripting
+  name: Scripting
+  pro: true
+  es:
+    kicker: 'CÓDIGO · JS'
+    short: 'Un poco de JavaScript decidiendo qué hacer con cada petición.'
+    what: 'Ejecuta tu propio JavaScript en cada petición y respuesta. Es la salida para lo que ninguna regla cubre.'
+    when: 'Cuando el cambio depende del contenido: firmar una cabecera, reescribir un campo solo si otro viene vacío, contar algo entre peticiones.'
+    example: 'console.log escribe en la consola del script, que es donde se descubre por qué no hizo nada.'
+  en:
+    kicker: 'CODE · JS'
+    short: 'A bit of JavaScript deciding what to do with each request.'
+    what: 'Runs your own JavaScript on each request and answer. It is the escape hatch for what no rule covers.'
+    when: 'When the change depends on the content: sign a header, rewrite a field only if another one comes empty, count something across requests.'
+    example: 'console.log writes to the script console, which is where you find out why it did nothing.'
+
+- id: har
+  name: HAR
+  es:
+    kicker: 'EXPORTAR · HAR'
+    short: 'Exporta la captura a HAR y llévala donde trabajes.'
+    what: 'Exporta lo que capturaste a un fichero HAR. También puedes copiar una petición como cURL.'
+    when: 'Para adjuntar la evidencia a un bug, abrirla en el ordenador o pasársela a tu equipo.'
+    example: 'Capturas en el teléfono → exportas el HAR → lo compartes donde quieras.'
+  en:
+    kicker: 'EXPORT · HAR'
+    short: 'Export your capture to HAR and take it where you work.'
+    what: 'Export what you captured to a HAR file. You can also copy a request as cURL.'
+    when: 'To attach the evidence to a bug, open it on your computer or hand it to your team.'
+    example: 'Capture on the phone → export the HAR → share it wherever you want.'
