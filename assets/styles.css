@@ -690,7 +690,7 @@ code {
 .shots { list-style: none; padding: 0; margin: 24px 0 0; display: flex; gap: 16px; overflow-x: auto; }
 .shots img { height: 480px; width: auto; border-radius: 24px; border: 1px solid var(--line); }
 
-/* ── Rediseño 2026-11: teléfonos con capturas reales, CTA y herramientas ───── */
+/* ── Rediseño 2026-11: teléfonos con capturas reales y CTA ───── */
 
 /* Botón de tienda: el rojo de marca en fondo no llega a 4,5:1 con texto blanco;
    esta variante más oscura da 5,6:1. */
@@ -740,22 +740,186 @@ code {
   .hero-art { margin-top: 8px; }
 }
 
-.chips {
+/* ── Mazo de herramientas ───────────────────────────────────────────────────
+   Rejilla por defecto. Con `.is-fan` (lo pone tool-stack.js en pantallas anchas)
+   se vuelve un abanico: todas las medidas van en `--u`, 1/2040 del ancho del
+   escenario (el abanico mide ~1900; el resto es el aire que necesitan las cartas
+   de los extremos al salir, porque el escenario recorta), para que carta, paso y letra escalen juntos.
+   Las cartas son claras en los dos temas, para que las ilustraciones resalten.
+   ⚠️ Sin `backdrop-filter`: nueve desenfoques superpuestos y en movimiento dan
+   tirones. El relleno es opaco. */
+.stack h2 { margin-top: 32px; }
+.stack-list {
   list-style: none;
+  margin: 20px 0 0;
   padding: 0;
-  margin: 24px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
 }
-.chips li {
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 14px;
+.tool { display: grid; }
+.tool-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 14px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(21, 22, 26, 0.08), 0 18px 36px -22px rgba(0, 0, 0, 0.6);
+}
+.tool-cover { border-radius: 12px; overflow: hidden; line-height: 0; }
+.art { display: block; width: 100%; height: auto; }
+.art text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.art text.m { font-family: var(--mono); }
+.tool-kicker {
+  display: block;
   font-family: var(--mono);
-  color: var(--accent-ink);
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #6b6f7e;
+}
+.tool-face .tool-kicker { margin: 12px 6px 0; }
+.tool-face h3 { margin: 4px 6px 6px; color: #15161a; font-size: 17px; line-height: 1.18; }
+.tool-short { margin: 0 6px 10px; font-size: 14px; line-height: 1.45; color: #4a4d59; }
+.tool-meta {
+  display: flex;
+  align-items: center;
+  margin: auto 6px 0;
+  font-size: 12.5px;
+  color: #6b6f7e;
+}
+.tool-meta i { width: 14px; height: 14px; margin-right: -4px; border-radius: 50%; border: 2px solid #fff; background: #c9d3f4; }
+.tool-meta i:nth-child(2) { background: #dfe2ea; }
+.tool-meta i:nth-child(3) { background: #b5e2da; margin-right: 8px; }
+.tool-meta b { color: #b3262c; }
+.tool-hero .tool-kicker { color: #b3262c; }
+.tool-open {
+  position: absolute;
+  inset: 0;
+  display: none;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.stack.is-ready .tool-open, .stack.is-js .tool-open { display: block; }
+.tool-open:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; border-radius: 18px; }
+.stack-caption, .stack-hint { display: none; }
+.stack.is-js .stack-hint { display: block; text-align: center; }
+
+.stack.is-fan h2 { text-align: center; }
+.is-fan .stack-stage {
+  width: min(1360px, 100vw - 24px);
+  margin-left: 50%;
+  transform: translateX(-50%);
+  container-type: inline-size;
+  overflow: hidden;
+}
+.is-fan .stack-list {
+  --u: calc(100cqw / 2040);
+  display: block;
+  position: relative;
+  margin: 0;
+  height: calc(var(--u) * 690);
+}
+.is-fan .tool {
+  position: absolute;
+  left: calc(50% - var(--u) * 160);
+  top: calc(var(--u) * 100);
+  width: calc(var(--u) * 320);
+  height: calc(var(--u) * 440);
+  transform-origin: 50% 130%;
+}
+.is-fan .tool-face {
+  height: calc(var(--u) * 440);
+  padding: calc(var(--u) * 14) calc(var(--u) * 14) calc(var(--u) * 22);
+  border-radius: calc(var(--u) * 28);
+  box-shadow: 0 0 0 1px rgba(21, 22, 26, 0.1),
+    calc(var(--u) * -10) calc(var(--u) * 14) calc(var(--u) * 40) rgba(0, 0, 0, 0.28);
+}
+.is-fan .tool-cover { border-radius: calc(var(--u) * 18); }
+.is-fan .tool-face .tool-kicker { margin: calc(var(--u) * 20) calc(var(--u) * 8) 0; font-size: calc(var(--u) * 16); }
+.is-fan .tool-face h3 {
+  margin: calc(var(--u) * 8) calc(var(--u) * 8) 0;
+  max-width: 5.4em;
+  font-size: calc(var(--u) * 26);
+}
+/* Fuera de la vista pero no del lector de pantalla: en abanico se lee abajo. */
+.is-fan .tool-short {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.is-fan .tool-meta { margin: auto calc(var(--u) * 8) 0; font-size: calc(var(--u) * 18); }
+.is-fan .tool-meta i { width: calc(var(--u) * 24); height: calc(var(--u) * 24); margin-right: calc(var(--u) * -7); }
+.is-fan .tool-meta i:nth-child(3) { margin-right: calc(var(--u) * 12); }
+.is-fan.is-ready .tool-face { transition: transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1); }
+.is-fan .tool.is-on .tool-face { outline: calc(var(--u) * 5) solid var(--accent-ink); }
+.is-fan .stack-caption {
+  display: block;
+  min-height: 3.4em;
+  max-width: 46em;
+  margin: 0 auto;
+  text-align: center;
+}
+.stack-caption strong { display: block; }
+
+/* Las ilustraciones sólo se mueven en la carta elegida y en el detalle. */
+:is(.tool.is-on, .tool-dialog) .a-pulse { animation: a-pulse 1.6s ease-in-out infinite; }
+:is(.tool.is-on, .tool-dialog) .a-blink { animation: a-blink 1s steps(2, jump-none) infinite; }
+:is(.tool.is-on, .tool-dialog) .a-flow { animation: a-flow 0.9s linear infinite; }
+:is(.tool.is-on, .tool-dialog) .a-draw { stroke-dasharray: 1; animation: a-draw 1.4s ease-out both; }
+:is(.tool.is-on, .tool-dialog) .a-grow { transform-box: fill-box; transform-origin: left; animation: a-grow 0.8s ease-out both; }
+:is(.tool.is-on, .tool-dialog) .a-rise { transform-box: fill-box; transform-origin: bottom; animation: a-rise 0.7s ease-out both; }
+@keyframes a-pulse { 50% { opacity: 0.45; } }
+@keyframes a-blink { 50% { opacity: 0; } }
+@keyframes a-flow { to { stroke-dashoffset: -30; } }
+@keyframes a-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes a-grow { from { transform: scaleX(0); } }
+@keyframes a-rise { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .art * { animation: none !important; }
+}
+
+/* El detalle de una herramienta. */
+.tool-dialog {
+  width: min(860px, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8);
+}
+.tool-dialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  animation: a-pop 260ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.tool-dialog::backdrop { background: rgba(5, 6, 8, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@keyframes a-pop { from { opacity: 0; transform: translateY(18px) scale(0.96); } }
+.tool-dialog-art { padding: 14px; align-self: center; }
+.tool-dialog-art .art { border-radius: 14px; }
+.tool-dialog-body { padding: 28px 28px 22px 14px; }
+.tool-dialog .tool-kicker { color: var(--accent-ink); }
+.tool-dialog h3 { margin: 4px 40px 10px 0; font-size: 26px; color: var(--ink); }
+.tool-dialog h4 { margin: 18px 0 4px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); }
+.tool-dialog p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.tool-dialog .tool-example { padding: 10px 14px; border-radius: 10px; font-family: var(--mono); font-size: 13.5px; background: color-mix(in srgb, var(--ink) 7%, transparent); overflow-wrap: anywhere; }
+.tool-dialog .tool-plan { margin-top: 18px; font-size: 14px; color: var(--ink-faint); }
+.tool-dialog button { cursor: pointer; font: inherit; color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); border: 1px solid var(--glass-edge); border-radius: 999px; width: 44px; height: 44px; }
+.tool-dialog-nav { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.tool-dialog .tool-close { position: absolute; top: 14px; right: 14px; font-size: 22px; line-height: 1; }
+@media (max-width: 680px) {
+  .tool-dialog[open] { grid-template-columns: 1fr; }
+  .tool-dialog-body { padding: 8px 20px 20px; }
+  .tool-dialog-art { padding: 70px 14px 8px; }
 }
 
 .shots-title { margin: 32px 0 0; font-size: 17px; color: var(--ink-muted); }

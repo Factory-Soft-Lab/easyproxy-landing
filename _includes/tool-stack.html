@@ -1,0 +1,58 @@
+{%- comment -%}
+  El mazo de herramientas de la portada. Se usa con lang="es" | "en".
+  Sin JavaScript (o en pantallas estrechas) es una rejilla con todo a la vista;
+  assets/tool-stack.js la convierte en un abanico animado y abre el detalle.
+{%- endcomment -%}
+{%- assign en = false -%}
+{%- if include.lang == "en" -%}{%- assign en = true -%}{%- endif -%}
+{%- assign free = site.data.free_tier -%}
+<section class="stack" aria-labelledby="stack-title">
+  <h2 id="stack-title">{% if en %}The main tools{% else %}Las herramientas principales{% endif %}</h2>
+  <div class="stack-stage">
+    <ul class="stack-list">
+      {%- for tool in site.data.tools %}
+      {%- assign tx = tool[include.lang] %}
+      {%- capture art %}tool-art/{{ tool.id }}.svg{% endcapture %}
+      <li class="tool{% if forloop.index == 5 %} tool-hero{% endif %}">
+        <div class="tool-face">
+          <div class="tool-cover">{% include {{ art }} %}</div>
+          <span class="tool-kicker">{{ tx.kicker }}</span>
+          <h3>{{ tool.name }}</h3>
+          <p class="tool-short">{{ tx.short }}</p>
+          <span class="tool-meta"><i></i><i></i><i></i>{% if tool.pro %}<b>Pro</b>{% elsif en %}Free{% else %}Gratis{% endif %}</span>
+          <button type="button" class="tool-open" aria-haspopup="dialog" aria-label="{{ tool.name }}: {% if en %}see how it works{% else %}ver cómo funciona{% endif %}"></button>
+        </div>
+        <div class="tool-more" hidden>
+          <p class="tool-lead">{{ tx.what }}</p>
+          <h4>{% if en %}When to use it{% else %}Cuándo usarlo{% endif %}</h4>
+          <p>{{ tx.when }}</p>
+          <h4>{% if en %}Example{% else %}Ejemplo{% endif %}</h4>
+          <p class="tool-example">{{ tx.example }}</p>
+          <p class="tool-plan">
+            {%- if tool.pro %}{% if en %}Included in {{ site.app.pro }}.{% else %}Incluido en {{ site.app.pro }}.{% endif %}
+            {%- elsif tool.rules %}{% if en %}Free: the first {{ free.rules_per_tool }} rules. {{ site.app.pro }} removes the cap.{% else %}Gratis: las primeras {{ free.rules_per_tool }} reglas. {{ site.app.pro }} quita el tope.{% endif %}
+            {%- else %}{% if en %}Free, with no limits.{% else %}Gratis y sin límite.{% endif %}
+            {%- endif -%}
+          </p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <p class="stack-caption" aria-hidden="true"></p>
+  <p class="stack-hint meta">{% if en %}Pick a card to see how it works.{% else %}Elige una card para ver cómo funciona.{% endif %}</p>
+  <dialog class="tool-dialog" aria-labelledby="tool-dialog-title">
+    <button type="button" class="tool-close" aria-label="{% if en %}Close{% else %}Cerrar{% endif %}">×</button>
+    <div class="tool-dialog-art"></div>
+    <div class="tool-dialog-body">
+      <span class="tool-kicker"></span>
+      <h3 id="tool-dialog-title"></h3>
+      <div class="tool-dialog-text"></div>
+      <div class="tool-dialog-nav">
+        <button type="button" data-step="-1" aria-label="{% if en %}Previous tool{% else %}Herramienta anterior{% endif %}">←</button>
+        <button type="button" data-step="1" aria-label="{% if en %}Next tool{% else %}Herramienta siguiente{% endif %}">→</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+<script src="{{ '/assets/tool-stack.js' | relative_url }}"></script>
