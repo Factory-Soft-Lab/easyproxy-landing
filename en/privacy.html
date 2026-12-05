@@ -4,7 +4,7 @@ lang: en
 nav: privacy
 alternate: /privacidad.html
 title: Privacy Policy
-description: "What %APP% does with the traffic it captures, the local VPN, the certificate and permissions. No accounts, no analytics, no ads."
+description: "What %APP% does with the traffic it captures, the local VPN, the certificate, permissions and AI agents. No accounts, no usage analytics, no ads."
 ---
 {%- assign app = site.app.name -%}
 {%- assign pro = site.app.pro -%}
@@ -15,14 +15,15 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
     <h1>Privacy Policy</h1>
     <p class="meta">
       Effective {{ site.legal.effective_en }} · Applies to the {{ app }} app for iOS,
-      iPadOS and Android.
+      iPadOS and Android, and to the AI agents of {{ app }} for Mac.
     </p>
 
     <p class="lede">
-      {{ app }} reads the traffic of the apps on your device to show it to you, and that
-      traffic <strong>never leaves your device</strong>. There are no accounts, the app
-      has no analytics or ads, and the only thing that reaches our server is your {{ pro }}
-      purchase, if you make one. This document explains it in detail, including what does
+      {{ app }} reads the traffic of the apps on your device to show it to you, and
+      <strong>does not send it to any server</strong>, ours included: it only leaves if
+      you export it or connect an AI agent. There are no accounts, the app
+      has no usage analytics or ads, and the only thing that reaches our server is what it
+      needs to know who has {{ pro }}, if you buy or restore it. This document explains it in detail, including what does
       touch the internet.
     </p>
 
@@ -36,6 +37,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
         <li><a href="#certificate">The certificate</a></li>
         <li><a href="#permissions">Permissions it asks for</a></li>
         <li><a href="#you-decide">What leaves because you decide</a></li>
+        <li><a href="#agents">AI agents (Mac and Android)</a></li>
         <li><a href="#speed">The speed test</a></li>
         <li><a href="#crashes">Crash reports</a></li>
         <li><a href="#purchases">Purchases</a></li>
@@ -92,8 +94,9 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
       <p class="note">
         That traffic may contain sensitive data from the apps you inspect: session tokens,
         passwords sent in clear text, personal data carried in a body. <strong>It stays on
-        your device and we cannot see it.</strong> For an extra layer, turn on the app lock
-        in Settings.
+        your device and we cannot see it.</strong> Only what you export and what an AI agent
+        you connect reads leave it (sections 7 and 8). For an extra layer, turn on the app
+        lock in Settings.
       </p>
       <p>
         None of it is synced or copied to the cloud. On Android the app is also excluded
@@ -143,9 +146,9 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
           </thead>
           <tbody>
             <tr><td>VPN configuration</td><td>Capturing traffic (section 4). iOS and Android.</td></tr>
-            <tr><td>Notifications</td><td>Telling you capture is still on, and about what you ask it to watch (counters, triggers). On iOS, the recording's Live Activity.</td></tr>
+            <tr><td>Notifications</td><td>Telling you capture is still on, and about what you ask it to watch (counters, triggers). On iOS, the recording's Live Activity. On Android, also that an AI agent is connected (section 8).</td></tr>
             <tr><td>Local network</td><td>Showing traffic to a development server on your own network, if you turn that setting on. iOS.</td></tr>
-            <tr><td>Face ID, fingerprint or face unlock</td><td>The app lock, if you turn it on. The app only receives "yes" or "no" from the system; it never sees your fingerprint or face. iOS and Android.</td></tr>
+            <tr><td>Face ID, fingerprint or face unlock</td><td>The app lock, if you turn it on. The app only receives "yes" or "no" from the system; it never sees your fingerprint or face. On Android, also to confirm that you pair a computer or show secrets to an AI agent (section 8). iOS and Android.</td></tr>
             <tr><td>Precise location</td><td>Only for the mock location tool: the app <strong>writes</strong> the fake location you choose into the system to test your apps. It does not read or store your real location. Android.</td></tr>
           </tbody>
         </table>
@@ -163,12 +166,76 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
         <li><strong>Export and share:</strong> a HAR, a request copied as cURL, a body, a mock flow. The file goes wherever you send it —email, messaging, your cloud— and from then on is governed by that service's terms.</li>
         <li><strong>Composing and replaying requests, WebSocket:</strong> the request you write or repeat is sent to the server it names, as any HTTP client would.</li>
         <li><strong>The rules you write</strong> (rewrite, map, block) change your apps' traffic to their own servers.</li>
+        <li><strong>An AI agent you connect:</strong> what it reads goes to your computer, and from there it may reach its model provider. Section 8 explains it.</li>
       </ul>
       <p>We receive no copy of any of it.</p>
     </section>
 
+    <section id="agents">
+      <h2>8. AI agents (Mac and Android)</h2>
+      <p>
+        On the Mac and on Android you can connect an AI agent to {{ app }} —Claude Code,
+        Codex, Cursor or any other MCP client— so it reads what you have captured and, if
+        you allow it, changes rules. <strong>It is off by default</strong>: it only turns on
+        from <em>Settings → AI agents</em>, and from there you can disconnect all of them
+        whenever you want. On the Mac, the agent connects from the Mac itself. On Android,
+        from a computer you have paired on the phone with a code (and its screen lock, if
+        it has one) and connected through adb
+        (USB or Wi-Fi). No agents connect on iPhone or iPad, but if they use the Mac as
+        their proxy, the Mac's agent can read the traffic the Mac captures from them.
+      </p>
+      <p>
+        Separately, on the Mac, the tools that read a HAR file you point them to work even
+        with agents off and {{ app }} closed: they read nothing from {{ app }}, only that
+        file, and always hide secrets.
+      </p>
+      <p>With agents on, what they can do depends on the level you pick:</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Level</th><th>What the agent can do</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Read only (the starting one)</td><td>Read what was captured and the rules, and export it as HAR or cURL. On the Mac, also see paused requests and what scripts write.</td></tr>
+            <tr><td>Read and control</td><td>Also create, change, turn on and turn off debugging rules. On the Mac, also start and stop capture, change which domains are decrypted (SSL Proxying), let through, modify or abort requests stopped at a Breakpoint, and replay captured requests, including changed ones (method, URL, headers or body); to another server, only with your confirmation.</td></tr>
+            <tr><td>Everything</td><td>Also delete rules. On the Mac, also clear captured traffic, write scripts and send new requests.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        For now, on Android, agents only work with Map Local, Map Remote, Rewrite, Block
+        List and Breakpoint rules. Before the most sensitive actions {{ app }} asks for your
+        permission on its own screen, not in the agent: for example, to show secrets and,
+        on the Mac, to clear captured traffic, write a script or send a request to a server
+        that does not appear in what was captured.
+      </p>
+      <p class="note">
+        <strong>The agent runs on your computer, not in {{ app }}.</strong> What it reads
+        leaves {{ app }} for that agent, and the agent may send it to its model provider
+        under that provider's terms. You choose that provider; we receive no copy of
+        anything.
+      </p>
+      <p>
+        That is why {{ app }} <strong>hides by default</strong> the tokens, cookies,
+        passwords and other credentials it recognizes in headers, URLs and bodies: the agent
+        sees a marker like «redacted:1a2b3c» instead of the value. You can add header or
+        field names of your own. Hiding looks for known names and formats and <strong>does
+        not catch every secret</strong>: one with a name or format it does not recognize may
+        reach the agent as is. Emails, IP addresses and names are not hidden by default.
+        Secrets are only shown if you allow it in Settings and approve it the first time in
+        each agent session (on Android, with the phone's screen lock if it has one). When
+        a request is replayed or modified, hidden headers travel with their real value to
+        the same server without the agent seeing them; if the request changes server, they
+        are removed.
+      </p>
+      <p>
+        Every read and every change by an agent goes into an <strong>activity log</strong>
+        kept on the device itself —the Mac or the phone— that only leaves if you export it.
+      </p>
+    </section>
+
     <section id="speed">
-      <h2>8. The speed test</h2>
+      <h2>9. The speed test</h2>
       <p>
         The speed tool measures your connection against <strong>Cloudflare</strong>'s public
         servers (<code>speed.cloudflare.com</code>), and only when you run it. To measure, it
@@ -180,7 +247,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
     </section>
 
     <section id="crashes">
-      <h2>9. Crash reports</h2>
+      <h2>10. Crash reports</h2>
       <p>
         When the app closes because of an error, a report is kept <strong>on the device
         itself</strong>: which version failed and where the code was. It carries no captured
@@ -194,48 +261,57 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
     </section>
 
     <section id="purchases">
-      <h2>10. Purchases</h2>
+      <h2>11. Purchases</h2>
       <p>
         If you buy {{ pro }}, payment is processed entirely by <strong>Apple</strong> or
         <strong>Google</strong>. We never see your name, email or payment details; that data
         is handled by the store you paid in.
       </p>
       <p>
-        To validate the subscription and receive its renewals and refunds, when you buy or
-        restore {{ pro }} the app sends our apps server (the shared backend of
-        {{ co.name }}):
+        So that our apps server (the shared backend of {{ co.name }}) knows who has
+        {{ pro }} —for our subscription metrics, our internal dashboard and the renewal
+        and refund notifications the store sends—, the app sends it:
       </p>
       <ul>
-        <li>the store's <strong>purchase receipt</strong> (on Android, the Google Play purchase token) and the product bought;</li>
-        <li>an <strong>anonymous guest identifier</strong> the app creates to link the purchase; it carries no name, email or store account data;</li>
-        <li>the device's <strong>country</strong> and the app version.</li>
+        <li><strong>On iOS and iPadOS</strong>, when you buy {{ pro }} and when you restore purchases if you have {{ pro }}: the App Store's <strong>signed purchase receipt</strong>, the app version and the <strong>country of your App Store account</strong>.</li>
+        <li><strong>On Android</strong>, when you buy {{ pro }} and every time you tap «Restore purchases», even if you have none (then the list is empty): the Google Play <strong>purchase token</strong>, the product and the app version. It does not send the country today. Our server checks that token with Google.</li>
       </ul>
       <p>
-        Our server checks that receipt with the store to confirm it is valid. If you don't
-        buy {{ pro }}, the app sends none of this.
+        To link your purchases, the app opens a <strong>guest session</strong> on that server
+        the first time and keeps its key on the device (in the Keychain on iOS; encrypted on
+        Android). It carries no name, email or device identifier; as with any connection,
+        the server sees your IP address. Nothing from the captured traffic.
+      </p>
+      <p>
+        <strong>Whether you have {{ pro }} is decided by the store on your device, not by our
+        server</strong>: if it does not answer, {{ pro }} works the same. If you don't buy or
+        restore {{ pro }}, the app sends none of this.
       </p>
     </section>
 
     <section id="sharing">
-      <h2>11. Who it is shared with</h2>
+      <h2>12. Who it is shared with</h2>
       <p>
-        No one: we do not sell or hand over the purchase data in section 10. The only third
-        parties involved are those already named: Apple or Google for purchases (whom our
-        server asks to check the receipt) and the operating system, and Cloudflare if you run the
+        No one: we do not sell or hand over the purchase data in section 11. The only third
+        parties involved are those already named: Apple or Google for purchases and the
+        operating system, and Cloudflare if you run the
         speed test. We use no ad networks, analytics SDKs or additional third-party services.
+        If you connect an AI agent, its model provider does not work for us: you choose it,
+        and what it receives is governed by its terms (section 8).
       </p>
     </section>
 
     <section id="retention">
-      <h2>12. How long it is kept</h2>
+      <h2>13. How long it is kept</h2>
       <ul>
         <li><strong>Traffic, rules and crash reports:</strong> on your device, until you delete them or uninstall the app.</li>
-        <li><strong>On our systems:</strong> only the purchase data in section 10, while the subscription is active and for as long as legal and accounting obligations require. To ask us to delete it, email {{ co.email }}. If you email support, we keep the email as long as needed to help you.</li>
+        <li><strong>The agents' activity log:</strong> on your device, for 30 days at most; you can clear it sooner.</li>
+        <li><strong>On our systems:</strong> only the purchase data in section 11, while the subscription is active and for as long as legal and accounting obligations require. To ask us to delete it, email {{ co.email }}. If you email support, we keep the email as long as needed to help you.</li>
       </ul>
     </section>
 
     <section id="children">
-      <h2>13. Children</h2>
+      <h2>14. Children</h2>
       <p>
         {{ app }} is a tool for professionals, is not directed at children under 14, and does
         not knowingly collect data from them.
@@ -243,7 +319,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
     </section>
 
     <section id="rights">
-      <h2>14. Your rights</h2>
+      <h2>15. Your rights</h2>
       <p>
         Under Colombian Law 1581 of 2012 and its regulations, you have the right to know,
         update and correct your data, to be informed about its use, to file complaints with
@@ -261,16 +337,17 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
     </section>
 
     <section id="delete">
-      <h2>15. How to delete everything</h2>
+      <h2>16. How to delete everything</h2>
       <ul>
         <li><strong>Captured traffic:</strong> Settings → Clear captured data.</li>
+        <li><strong>The agents' log:</strong> Settings → AI agents → Show activity → Clear log.</li>
         <li><strong>Everything in the app:</strong> uninstall it. There is no account to close because there never was one.</li>
         <li><strong>The certificate:</strong> uninstalling the app does not remove it. On iPhone, <em>Settings → General → VPN &amp; Device Management → {{ app }} → Remove Profile</em>. On Android, <em>Settings → Security &amp; privacy → More security &amp; privacy → Encryption &amp; credentials → Trusted credentials → User</em>. Menu names may vary by manufacturer.</li>
       </ul>
     </section>
 
     <section id="changes">
-      <h2>16. Changes to this policy</h2>
+      <h2>17. Changes to this policy</h2>
       <p>
         If something relevant changes we will update this page and the date in the header.
         If the change affects what leaves the device, we will also announce it in the app
@@ -279,7 +356,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
     </section>
 
     <section id="contact">
-      <h2>17. Contact</h2>
+      <h2>18. Contact</h2>
       <p>
         {{ co.name }} · {{ co.country }}<br>
         <a href="mailto:{{ co.email }}">{{ co.email }}</a>

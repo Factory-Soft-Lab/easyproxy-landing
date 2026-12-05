@@ -34,8 +34,8 @@ company:
 # La fecha desde la que rigen la privacidad y los términos. Cambiarla es decir
 # que cambió el documento: hazlo sólo cuando cambie el texto.
 legal:
-  effective_es: 14 de septiembre de 2026
-  effective_en: September 14, 2026
+  effective_es: 5 de diciembre de 2026
+  effective_en: December 5, 2026
 
 # Dónde está publicado. `relative_url` y `absolute_url` montan todos los
 # enlaces con esto, así que mudarse a un dominio propio es cambiar estas dos
