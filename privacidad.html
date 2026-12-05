@@ -4,7 +4,7 @@ lang: es
 nav: privacy
 alternate: /en/privacy.html
 title: Política de privacidad
-description: "Qué hace %APP% con el tráfico que captura, la VPN local, el certificado y los permisos. Sin cuentas, sin analítica y sin publicidad."
+description: "Qué hace %APP% con el tráfico que captura, la VPN local, el certificado, los permisos y los agentes de IA. Sin cuentas, sin analítica y sin publicidad."
 ---
 {%- assign app = site.app.name -%}
 {%- assign pro = site.app.pro -%}
@@ -15,12 +15,14 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
     <h1>Política de privacidad</h1>
     <p class="meta">
       Vigente desde el {{ site.legal.effective_es }} · Aplica a la aplicación
-      {{ app }} para iOS, iPadOS y Android.
+      {{ app }} para iOS, iPadOS y Android, y a los agentes de IA de {{ app }} para
+      Mac.
     </p>
 
     <p class="lede">
-      {{ app }} lee el tráfico de las apps de tu dispositivo para enseñártelo, y ese
-      tráfico <strong>no sale nunca de tu dispositivo</strong>. No hay cuentas, la app no
+      {{ app }} lee el tráfico de las apps de tu dispositivo para enseñártelo, y
+      <strong>no lo envía a ningún servidor</strong>, tampoco al nuestro: sólo sale si tú
+      lo exportas o conectas un agente de IA. No hay cuentas, la app no
       lleva analítica ni publicidad, y a nuestro servidor sólo llega la compra de
       {{ pro }}, si la haces. Este documento lo cuenta con detalle, incluido lo que sí
       toca internet.
@@ -36,6 +38,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
         <li><a href="#certificado">El certificado</a></li>
         <li><a href="#permisos">Permisos que pide</a></li>
         <li><a href="#sale">Lo que sale porque tú lo decides</a></li>
+        <li><a href="#agentes">Agentes de IA (Mac y Android)</a></li>
         <li><a href="#velocidad">La prueba de velocidad</a></li>
         <li><a href="#fallos">Informes de fallo</a></li>
         <li><a href="#compras">Compras</a></li>
@@ -94,7 +97,8 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
         Ese tráfico puede contener datos sensibles de las apps que inspeccionas:
         tokens de sesión, contraseñas enviadas en claro, datos personales que viajen en
         un cuerpo. <strong>Se queda en tu dispositivo y nosotros no podemos verlo.</strong>
-        Si quieres una capa más, activa el bloqueo de la app en Ajustes.
+        Sólo sale lo que tú exportes y lo que lea un agente de IA que conectes (puntos 7
+        y 8). Si quieres una capa más, activa el bloqueo de la app en Ajustes.
       </p>
       <p>
         Nada de esto se sincroniza ni se copia en la nube. En Android, además, la app
@@ -165,12 +169,68 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
         <li><strong>Exportar y compartir:</strong> un HAR, una petición copiada como cURL, un cuerpo, un flujo de mocks. El archivo va a donde tú lo mandes —correo, mensajería, tu nube— y desde ese momento queda bajo las condiciones de ese servicio.</li>
         <li><strong>Componer y reenviar peticiones, WebSocket:</strong> la petición que escribes o repites se envía al servidor que indica, como la enviaría cualquier cliente HTTP.</li>
         <li><strong>Las reglas que escribes</strong> (reescribir, mapear, bloquear) cambian el tráfico de tus apps hacia sus propios servidores.</li>
+        <li><strong>Un agente de IA que conectes:</strong> lo que lee sale hacia tu ordenador, y de ahí puede llegar al proveedor de su modelo. Lo cuenta el punto 8.</li>
       </ul>
       <p>Nosotros no recibimos copia de nada de eso.</p>
     </section>
 
+    <section id="agentes">
+      <h2>8. Agentes de IA (Mac y Android)</h2>
+      <p>
+        En el Mac y en Android puedes conectar a {{ app }} un agente de IA —Claude Code,
+        Codex, Cursor o cualquier otro cliente MCP— para que lea lo que has capturado y,
+        si lo permites, cambie reglas. <strong>Viene apagado</strong>: sólo se enciende
+        desde <em>Ajustes → Agentes de IA</em>, y desde ahí puedes desconectar a todos
+        cuando quieras. En el Mac, el agente se conecta desde el propio Mac. En Android,
+        desde un ordenador que hayas emparejado en el teléfono con un código y conectado
+        por adb (USB o wifi). En el iPhone y el iPad no se conectan agentes.
+      </p>
+      <p>Lo que puede hacer depende del nivel que elijas:</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Nivel</th><th>Qué puede hacer el agente</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Solo leer (el de partida)</td><td>Leer lo capturado y las reglas, y exportarlo como HAR o cURL. En el Mac, también ver las peticiones pausadas y lo que escriben los scripts.</td></tr>
+            <tr><td>Leer y controlar</td><td>Además, crear, cambiar, encender y apagar reglas de depuración. En el Mac, también encender y parar la captura, decidir sobre las peticiones pausadas y repetir peticiones capturadas.</td></tr>
+            <tr><td>Todo</td><td>Además, borrar reglas. En el Mac, también borrar lo capturado, escribir scripts y enviar peticiones nuevas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Hoy, en Android, los agentes sólo trabajan con las reglas de Map Local, Map
+        Remote, Rewrite, Block List y Breakpoint. Antes de lo más delicado {{ app }} te
+        pide permiso en su propia pantalla, no en el agente: por ejemplo, para enseñar
+        secretos y, en el Mac, para borrar lo capturado, escribir un script o enviar una
+        petición a un servidor que no aparece en lo capturado.
+      </p>
+      <p class="note">
+        <strong>El agente corre en tu ordenador, no en {{ app }}.</strong> Lo que lee sale
+        de {{ app }} hacia ese agente, y el agente puede enviarlo al proveedor de su
+        modelo según las condiciones de ese proveedor. A ese proveedor lo eliges tú;
+        nosotros no recibimos copia de nada.
+      </p>
+      <p>
+        Por eso {{ app }} <strong>oculta por defecto</strong> los tokens, las cookies, las
+        contraseñas y otras credenciales que reconoce en cabeceras, direcciones y cuerpos:
+        el agente ve una marca como «redacted:1a2b3c» en lugar del valor. Puedes añadir
+        nombres de cabeceras o campos propios. El ocultado busca nombres y formatos
+        conocidos y <strong>no detecta todos los secretos</strong>: uno con un nombre o un
+        formato que no reconoce puede llegar al agente tal cual. Los correos, las
+        direcciones IP y los nombres no se ocultan por defecto. Los secretos sólo se
+        enseñan si lo permites en Ajustes y lo apruebas la primera vez en cada sesión del
+        agente (en Android, con el bloqueo de pantalla del teléfono si lo tiene).
+      </p>
+      <p>
+        Cada lectura y cada cambio de un agente quedan en un <strong>registro de
+        actividad</strong> que se guarda en el propio dispositivo —el Mac o el teléfono— y
+        sólo sale si tú lo exportas.
+      </p>
+    </section>
+
     <section id="velocidad">
-      <h2>8. La prueba de velocidad</h2>
+      <h2>9. La prueba de velocidad</h2>
       <p>
         La herramienta de velocidad mide tu línea contra los servidores públicos de
         <strong>Cloudflare</strong> (<code>speed.cloudflare.com</code>), y sólo cuando tú la
@@ -182,7 +242,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
     </section>
 
     <section id="fallos">
-      <h2>9. Informes de fallo</h2>
+      <h2>10. Informes de fallo</h2>
       <p>
         Cuando la app se cierra por un error, se guarda un informe <strong>en el propio
         dispositivo</strong>: qué versión falló y por dónde iba el código. No lleva tráfico
@@ -196,7 +256,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
     </section>
 
     <section id="compras">
-      <h2>10. Compras</h2>
+      <h2>11. Compras</h2>
       <p>
         Si compras {{ pro }}, el pago lo procesan íntegramente <strong>Apple</strong> o
         <strong>Google</strong>. Nosotros no vemos tu nombre, tu correo ni tus datos de
@@ -214,31 +274,34 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
       </ul>
       <p>
         Nuestro servidor consulta ese comprobante con la tienda para confirmar que es
-        válido. Si no compras {{ pro }}, la app no envía nada de esto.
+        válido. Si no compras ni restauras {{ pro }}, la app no envía nada de esto.
       </p>
     </section>
 
     <section id="terceros">
-      <h2>11. Con quién se comparte</h2>
+      <h2>12. Con quién se comparte</h2>
       <p>
-        Con nadie: no vendemos ni cedemos los datos de compra del punto 10. Los únicos
+        Con nadie: no vendemos ni cedemos los datos de compra del punto 11. Los únicos
         terceros que intervienen son los ya nombrados: Apple o Google por la compra (a
         quienes nuestro servidor consulta el comprobante) y el sistema operativo, y
         Cloudflare si lanzas la prueba de velocidad. No usamos redes publicitarias, SDK de analítica ni
-        servicios de terceros adicionales.
+        servicios de terceros adicionales. Si conectas un agente de IA, el proveedor de su
+        modelo no trabaja para nosotros: lo eliges tú y lo que reciba se rige por sus
+        condiciones (punto 8).
       </p>
     </section>
 
     <section id="conservacion">
-      <h2>12. Cuánto se conserva</h2>
+      <h2>13. Cuánto se conserva</h2>
       <ul>
         <li><strong>El tráfico, las reglas y los informes de fallo:</strong> en tu dispositivo, hasta que los borres o desinstales la app.</li>
-        <li><strong>En nuestros sistemas:</strong> sólo los datos de compra del punto 10, mientras la suscripción esté vigente y el tiempo que exijan las obligaciones legales y contables. Para pedir que los borremos, escríbenos a {{ co.email }}. Si nos escribes a soporte, conservamos el correo el tiempo necesario para atenderte.</li>
+        <li><strong>El registro de actividad de los agentes:</strong> en tu dispositivo, como mucho 30 días; puedes vaciarlo antes.</li>
+        <li><strong>En nuestros sistemas:</strong> sólo los datos de compra del punto 11, mientras la suscripción esté vigente y el tiempo que exijan las obligaciones legales y contables. Para pedir que los borremos, escríbenos a {{ co.email }}. Si nos escribes a soporte, conservamos el correo el tiempo necesario para atenderte.</li>
       </ul>
     </section>
 
     <section id="menores">
-      <h2>13. Menores de edad</h2>
+      <h2>14. Menores de edad</h2>
       <p>
         {{ app }} es una herramienta para profesionales y no está dirigida a menores de
         14 años, ni recoge a sabiendas datos de ellos.
@@ -246,7 +309,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
     </section>
 
     <section id="derechos">
-      <h2>14. Tus derechos</h2>
+      <h2>15. Tus derechos</h2>
       <p>
         Conforme a la Ley 1581 de 2012 y sus normas reglamentarias, tienes derecho a
         conocer, actualizar y rectificar tus datos, a ser informado sobre su uso, a
@@ -264,16 +327,17 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
     </section>
 
     <section id="borrar">
-      <h2>15. Cómo borrarlo todo</h2>
+      <h2>16. Cómo borrarlo todo</h2>
       <ul>
         <li><strong>El tráfico capturado:</strong> Ajustes → Borrar lo capturado.</li>
+        <li><strong>El registro de los agentes:</strong> Ajustes → Agentes de IA → Ver la actividad → Vaciar el registro.</li>
         <li><strong>Todo lo de la app:</strong> desinstálala. No hay cuenta que cerrar porque nunca hubo una.</li>
         <li><strong>El certificado:</strong> desinstalar la app no lo quita. En iPhone, <em>Ajustes → General → VPN y gestión de dispositivos → {{ app }} → Eliminar perfil</em>. En Android, <em>Ajustes → Seguridad y privacidad → Más ajustes de seguridad → Cifrado y credenciales → Credenciales de confianza → Usuario</em>. El nombre exacto de cada menú puede cambiar según el fabricante.</li>
       </ul>
     </section>
 
     <section id="cambios">
-      <h2>16. Cambios en esta política</h2>
+      <h2>17. Cambios en esta política</h2>
       <p>
         Si cambia algo relevante actualizaremos esta página y la fecha del encabezado.
         Si el cambio afecta a lo que sale del dispositivo, lo avisaremos también dentro
@@ -282,7 +346,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
     </section>
 
     <section id="contacto">
-      <h2>17. Contacto</h2>
+      <h2>18. Contacto</h2>
       <p>
         {{ co.name }} · {{ co.country }}<br>
         <a href="mailto:{{ co.email }}">{{ co.email }}</a>
