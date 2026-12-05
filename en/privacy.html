@@ -23,7 +23,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
       <strong>does not send it to any server</strong>, ours included: it only leaves if
       you export it or connect an AI agent. There are no accounts, the app
       has no analytics or ads, and the only thing that reaches our server is your {{ pro }}
-      purchase, if you make one. This document explains it in detail, including what does
+      purchase, if you make or restore one. This document explains it in detail, including what does
       touch the internet.
     </p>
 
@@ -146,9 +146,9 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
           </thead>
           <tbody>
             <tr><td>VPN configuration</td><td>Capturing traffic (section 4). iOS and Android.</td></tr>
-            <tr><td>Notifications</td><td>Telling you capture is still on, and about what you ask it to watch (counters, triggers). On iOS, the recording's Live Activity.</td></tr>
+            <tr><td>Notifications</td><td>Telling you capture is still on, and about what you ask it to watch (counters, triggers). On iOS, the recording's Live Activity. On Android, also that an AI agent is connected (section 8).</td></tr>
             <tr><td>Local network</td><td>Showing traffic to a development server on your own network, if you turn that setting on. iOS.</td></tr>
-            <tr><td>Face ID, fingerprint or face unlock</td><td>The app lock, if you turn it on. The app only receives "yes" or "no" from the system; it never sees your fingerprint or face. iOS and Android.</td></tr>
+            <tr><td>Face ID, fingerprint or face unlock</td><td>The app lock, if you turn it on. The app only receives "yes" or "no" from the system; it never sees your fingerprint or face. On Android, also to confirm that you pair a computer or show secrets to an AI agent (section 8). iOS and Android.</td></tr>
             <tr><td>Precise location</td><td>Only for the mock location tool: the app <strong>writes</strong> the fake location you choose into the system to test your apps. It does not read or store your real location. Android.</td></tr>
           </tbody>
         </table>
@@ -179,8 +179,10 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
         you allow it, changes rules. <strong>It is off by default</strong>: it only turns on
         from <em>Settings → AI agents</em>, and from there you can disconnect all of them
         whenever you want. On the Mac, the agent connects from the Mac itself. On Android,
-        from a computer you have paired on the phone with a code and connected through adb
-        (USB or Wi-Fi). No agents connect on iPhone or iPad.
+        from a computer you have paired on the phone with a code (and its screen lock, if
+        it has one) and connected through adb
+        (USB or Wi-Fi). No agents connect on iPhone or iPad, but if they use the Mac as
+        their proxy, the Mac's agent can read the traffic the Mac captures from them.
       </p>
       <p>What it can do depends on the level you pick:</p>
       <div class="table-scroll">
@@ -190,7 +192,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
           </thead>
           <tbody>
             <tr><td>Read only (the starting one)</td><td>Read what was captured and the rules, and export it as HAR or cURL. On the Mac, also see paused requests and what scripts write.</td></tr>
-            <tr><td>Read and control</td><td>Also create, change, turn on and turn off debugging rules. On the Mac, also start and stop capture, decide on paused requests and replay captured requests.</td></tr>
+            <tr><td>Read and control</td><td>Also create, change, turn on and turn off debugging rules. On the Mac, also start and stop capture, change which domains are decrypted (SSL Proxying), decide on paused requests and replay captured requests.</td></tr>
             <tr><td>Everything</td><td>Also delete rules. On the Mac, also clear captured traffic, write scripts and send new requests.</td></tr>
           </tbody>
         </table>

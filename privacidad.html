@@ -24,7 +24,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
       <strong>no lo envía a ningún servidor</strong>, tampoco al nuestro: sólo sale si tú
       lo exportas o conectas un agente de IA. No hay cuentas, la app no
       lleva analítica ni publicidad, y a nuestro servidor sólo llega la compra de
-      {{ pro }}, si la haces. Este documento lo cuenta con detalle, incluido lo que sí
+      {{ pro }}, si la haces o la restauras. Este documento lo cuenta con detalle, incluido lo que sí
       toca internet.
     </p>
 
@@ -149,9 +149,9 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
           </thead>
           <tbody>
             <tr><td>Configuración de VPN</td><td>Capturar el tráfico (punto 4). iOS y Android.</td></tr>
-            <tr><td>Notificaciones</td><td>Avisarte de que la captura sigue encendida y de lo que tú pidas vigilar (contadores, disparadores). En iOS, la Actividad en directo de la grabación.</td></tr>
+            <tr><td>Notificaciones</td><td>Avisarte de que la captura sigue encendida y de lo que tú pidas vigilar (contadores, disparadores). En iOS, la Actividad en directo de la grabación. En Android, también que hay un agente de IA conectado (punto 8).</td></tr>
             <tr><td>Red local</td><td>Ver el tráfico contra un servidor de desarrollo de tu propia red, si enciendes ese ajuste. iOS.</td></tr>
-            <tr><td>Face ID, huella o rostro</td><td>El bloqueo de la app, si lo activas. La app sólo recibe «sí» o «no» del sistema; nunca ve tu huella ni tu cara. iOS y Android.</td></tr>
+            <tr><td>Face ID, huella o rostro</td><td>El bloqueo de la app, si lo activas. La app sólo recibe «sí» o «no» del sistema; nunca ve tu huella ni tu cara. En Android, también para confirmar que emparejas un ordenador o que enseñas secretos a un agente de IA (punto 8). iOS y Android.</td></tr>
             <tr><td>Ubicación precisa</td><td>Sólo para la herramienta de ubicación simulada: la app <strong>escribe</strong> en el sistema la ubicación falsa que eliges para probar tus apps. No lee ni guarda tu ubicación real. Android.</td></tr>
           </tbody>
         </table>
@@ -182,8 +182,11 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
         si lo permites, cambie reglas. <strong>Viene apagado</strong>: sólo se enciende
         desde <em>Ajustes → Agentes de IA</em>, y desde ahí puedes desconectar a todos
         cuando quieras. En el Mac, el agente se conecta desde el propio Mac. En Android,
-        desde un ordenador que hayas emparejado en el teléfono con un código y conectado
-        por adb (USB o wifi). En el iPhone y el iPad no se conectan agentes.
+        desde un ordenador que hayas emparejado en el teléfono con un código (y con su
+        bloqueo de pantalla, si lo tiene) y conectado
+        por adb (USB o wifi). En el iPhone y el iPad no se conectan agentes, pero si
+        usan el Mac como proxy, el agente del Mac puede leer el tráfico que el Mac
+        captura de ellos.
       </p>
       <p>Lo que puede hacer depende del nivel que elijas:</p>
       <div class="table-scroll">
@@ -193,7 +196,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
           </thead>
           <tbody>
             <tr><td>Solo leer (el de partida)</td><td>Leer lo capturado y las reglas, y exportarlo como HAR o cURL. En el Mac, también ver las peticiones pausadas y lo que escriben los scripts.</td></tr>
-            <tr><td>Leer y controlar</td><td>Además, crear, cambiar, encender y apagar reglas de depuración. En el Mac, también encender y parar la captura, decidir sobre las peticiones pausadas y repetir peticiones capturadas.</td></tr>
+            <tr><td>Leer y controlar</td><td>Además, crear, cambiar, encender y apagar reglas de depuración. En el Mac, también encender y parar la captura, cambiar los dominios que se descifran (SSL Proxying), decidir sobre las peticiones pausadas y repetir peticiones capturadas.</td></tr>
             <tr><td>Todo</td><td>Además, borrar reglas. En el Mac, también borrar lo capturado, escribir scripts y enviar peticiones nuevas.</td></tr>
           </tbody>
         </table>
