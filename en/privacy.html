@@ -4,7 +4,7 @@ lang: en
 nav: privacy
 alternate: /privacidad.html
 title: Privacy Policy
-description: "What %APP% does with the traffic it captures, the local VPN, the certificate, permissions and AI agents. No accounts, no analytics, no ads."
+description: "What %APP% does with the traffic it captures, the local VPN, the certificate, permissions and AI agents. No accounts, no usage analytics, no ads."
 ---
 {%- assign app = site.app.name -%}
 {%- assign pro = site.app.pro -%}
@@ -22,8 +22,8 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
       {{ app }} reads the traffic of the apps on your device to show it to you, and
       <strong>does not send it to any server</strong>, ours included: it only leaves if
       you export it or connect an AI agent. There are no accounts, the app
-      has no analytics or ads, and the only thing that reaches our server is your {{ pro }}
-      purchase, if you make or restore one. This document explains it in detail, including what does
+      has no usage analytics or ads, and the only thing that reaches our server is what it
+      needs to know who has {{ pro }}, if you buy or restore it. This document explains it in detail, including what does
       touch the internet.
     </p>
 
@@ -184,7 +184,12 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
         (USB or Wi-Fi). No agents connect on iPhone or iPad, but if they use the Mac as
         their proxy, the Mac's agent can read the traffic the Mac captures from them.
       </p>
-      <p>What it can do depends on the level you pick:</p>
+      <p>
+        Separately, on the Mac, the tools that read a HAR file you point them to work even
+        with agents off and {{ app }} closed: they read nothing from {{ app }}, only that
+        file, and always hide secrets.
+      </p>
+      <p>With agents on, what they can do depends on the level you pick:</p>
       <div class="table-scroll">
         <table>
           <thead>
@@ -192,7 +197,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
           </thead>
           <tbody>
             <tr><td>Read only (the starting one)</td><td>Read what was captured and the rules, and export it as HAR or cURL. On the Mac, also see paused requests and what scripts write.</td></tr>
-            <tr><td>Read and control</td><td>Also create, change, turn on and turn off debugging rules. On the Mac, also start and stop capture, change which domains are decrypted (SSL Proxying), decide on paused requests and replay captured requests.</td></tr>
+            <tr><td>Read and control</td><td>Also create, change, turn on and turn off debugging rules. On the Mac, also start and stop capture, change which domains are decrypted (SSL Proxying), let through, modify or abort requests stopped at a Breakpoint, and replay captured requests, including changed ones (method, URL, headers or body); to another server, only with your confirmation.</td></tr>
             <tr><td>Everything</td><td>Also delete rules. On the Mac, also clear captured traffic, write scripts and send new requests.</td></tr>
           </tbody>
         </table>
@@ -218,7 +223,10 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
         not catch every secret</strong>: one with a name or format it does not recognize may
         reach the agent as is. Emails, IP addresses and names are not hidden by default.
         Secrets are only shown if you allow it in Settings and approve it the first time in
-        each agent session (on Android, with the phone's screen lock if it has one).
+        each agent session (on Android, with the phone's screen lock if it has one). When
+        a request is replayed or modified, hidden headers travel with their real value to
+        the same server without the agent seeing them; if the request changes server, they
+        are removed.
       </p>
       <p>
         Every read and every change by an agent goes into an <strong>activity log</strong>
@@ -260,18 +268,24 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
         is handled by the store you paid in.
       </p>
       <p>
-        To validate the subscription and receive its renewals and refunds, when you buy or
-        restore {{ pro }} the app sends our apps server (the shared backend of
-        {{ co.name }}):
+        So that our apps server (the shared backend of {{ co.name }}) knows who has
+        {{ pro }} —for our subscription metrics, our internal dashboard and the renewal
+        and refund notifications the store sends—, the app sends it:
       </p>
       <ul>
-        <li>the store's <strong>purchase receipt</strong> (on Android, the Google Play purchase token) and the product bought;</li>
-        <li>an <strong>anonymous guest identifier</strong> the app creates to link the purchase; it carries no name, email or store account data;</li>
-        <li>the device's <strong>country</strong> and the app version.</li>
+        <li><strong>On iOS and iPadOS</strong>, when you buy {{ pro }} and when you restore purchases if you have {{ pro }}: the App Store's <strong>signed purchase receipt</strong>, the app version and the <strong>country of your App Store account</strong>.</li>
+        <li><strong>On Android</strong>, when you buy {{ pro }} and every time you tap «Restore purchases», even if you have none (then the list is empty): the Google Play <strong>purchase token</strong>, the product and the app version. It does not send the country today. Our server checks that token with Google.</li>
       </ul>
       <p>
-        Our server checks that receipt with the store to confirm it is valid. If you don't
-        buy or restore {{ pro }}, the app sends none of this.
+        To link your purchases, the app opens a <strong>guest session</strong> on that server
+        the first time and keeps its key on the device (in the Keychain on iOS; encrypted on
+        Android). It carries no name, email or device identifier; as with any connection,
+        the server sees your IP address. Nothing from the captured traffic.
+      </p>
+      <p>
+        <strong>Whether you have {{ pro }} is decided by the store on your device, not by our
+        server</strong>: if it does not answer, {{ pro }} works the same. If you don't buy or
+        restore {{ pro }}, the app sends none of this.
       </p>
     </section>
 
@@ -279,8 +293,8 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
       <h2>12. Who it is shared with</h2>
       <p>
         No one: we do not sell or hand over the purchase data in section 11. The only third
-        parties involved are those already named: Apple or Google for purchases (whom our
-        server asks to check the receipt) and the operating system, and Cloudflare if you run the
+        parties involved are those already named: Apple or Google for purchases and the
+        operating system, and Cloudflare if you run the
         speed test. We use no ad networks, analytics SDKs or additional third-party services.
         If you connect an AI agent, its model provider does not work for us: you choose it,
         and what it receives is governed by its terms (section 8).

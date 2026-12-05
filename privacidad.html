@@ -4,7 +4,7 @@ lang: es
 nav: privacy
 alternate: /en/privacy.html
 title: Política de privacidad
-description: "Qué hace %APP% con el tráfico que captura, la VPN local, el certificado, los permisos y los agentes de IA. Sin cuentas, sin analítica y sin publicidad."
+description: "Qué hace %APP% con el tráfico que captura, la VPN local, el certificado, los permisos y los agentes de IA. Sin cuentas, sin analítica de uso y sin publicidad."
 ---
 {%- assign app = site.app.name -%}
 {%- assign pro = site.app.pro -%}
@@ -23,8 +23,8 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
       {{ app }} lee el tráfico de las apps de tu dispositivo para enseñártelo, y
       <strong>no lo envía a ningún servidor</strong>, tampoco al nuestro: sólo sale si tú
       lo exportas o conectas un agente de IA. No hay cuentas, la app no
-      lleva analítica ni publicidad, y a nuestro servidor sólo llega la compra de
-      {{ pro }}, si la haces o la restauras. Este documento lo cuenta con detalle, incluido lo que sí
+      lleva analítica de uso ni publicidad, y a nuestro servidor sólo llega lo
+      necesario para saber quién tiene {{ pro }}, si lo compras o lo restauras. Este documento lo cuenta con detalle, incluido lo que sí
       toca internet.
     </p>
 
@@ -188,7 +188,12 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
         usan el Mac como proxy, el agente del Mac puede leer el tráfico que el Mac
         captura de ellos.
       </p>
-      <p>Lo que puede hacer depende del nivel que elijas:</p>
+      <p>
+        Aparte, en el Mac, las herramientas que leen un archivo HAR que tú les indiques
+        funcionan aunque los agentes estén apagados y {{ app }} esté cerrada: no leen nada
+        de {{ app }}, sólo ese archivo, y siempre ocultan los secretos.
+      </p>
+      <p>Con los agentes encendidos, lo que pueden hacer depende del nivel que elijas:</p>
       <div class="table-scroll">
         <table>
           <thead>
@@ -196,7 +201,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
           </thead>
           <tbody>
             <tr><td>Solo leer (el de partida)</td><td>Leer lo capturado y las reglas, y exportarlo como HAR o cURL. En el Mac, también ver las peticiones pausadas y lo que escriben los scripts.</td></tr>
-            <tr><td>Leer y controlar</td><td>Además, crear, cambiar, encender y apagar reglas de depuración. En el Mac, también encender y parar la captura, cambiar los dominios que se descifran (SSL Proxying), decidir sobre las peticiones pausadas y repetir peticiones capturadas.</td></tr>
+            <tr><td>Leer y controlar</td><td>Además, crear, cambiar, encender y apagar reglas de depuración. En el Mac, también encender y parar la captura, cambiar los dominios que se descifran (SSL Proxying), dejar seguir, modificar o cortar las peticiones paradas en un Breakpoint, y repetir peticiones capturadas, también cambiadas (método, dirección, cabeceras o cuerpo); hacia otro servidor, sólo con tu confirmación.</td></tr>
             <tr><td>Todo</td><td>Además, borrar reglas. En el Mac, también borrar lo capturado, escribir scripts y enviar peticiones nuevas.</td></tr>
           </tbody>
         </table>
@@ -223,7 +228,10 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
         formato que no reconoce puede llegar al agente tal cual. Los correos, las
         direcciones IP y los nombres no se ocultan por defecto. Los secretos sólo se
         enseñan si lo permites en Ajustes y lo apruebas la primera vez en cada sesión del
-        agente (en Android, con el bloqueo de pantalla del teléfono si lo tiene).
+        agente (en Android, con el bloqueo de pantalla del teléfono si lo tiene). Al
+        repetir o modificar una petición, las cabeceras ocultas viajan con su valor real
+        al mismo servidor sin que el agente las vea; si la petición cambia de servidor,
+        se quitan.
       </p>
       <p>
         Cada lectura y cada cambio de un agente quedan en un <strong>registro de
@@ -266,18 +274,26 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
         pago; su tratamiento corresponde a la tienda donde pagaste.
       </p>
       <p>
-        Para validar la suscripción y recibir sus renovaciones y reembolsos, al comprar o
-        restaurar {{ pro }} la app envía a nuestro servidor de apps (el backend común de
-        {{ co.name }}):
+        Para que nuestro servidor de apps (el backend común de {{ co.name }}) sepa quién
+        tiene {{ pro }} —para nuestras métricas de suscripciones, nuestro panel interno y
+        las notificaciones de renovaciones y reembolsos que manda la tienda—, la app le
+        envía:
       </p>
       <ul>
-        <li>el <strong>comprobante de compra</strong> que da la tienda (en Android, el token de compra de Google Play) y el producto comprado;</li>
-        <li>un <strong>identificador de invitado anónimo</strong>, que la app crea para asociar la compra; no lleva tu nombre, tu correo ni datos de la tienda;</li>
-        <li>el <strong>país</strong> del dispositivo y la versión de la app.</li>
+        <li><strong>En iOS y iPadOS</strong>, al comprar {{ pro }} y al restaurar las compras si tienes {{ pro }}: el <strong>comprobante firmado</strong> de la compra que da el App Store, la versión de la app y el <strong>país de tu cuenta del App Store</strong>.</li>
+        <li><strong>En Android</strong>, al comprar {{ pro }} y cada vez que tocas «Restaurar compras», aunque no tengas ninguna (entonces la lista va vacía): el <strong>token de compra</strong> de Google Play, el producto y la versión de la app. Hoy no envía el país. Nuestro servidor consulta ese token con Google.</li>
       </ul>
       <p>
-        Nuestro servidor consulta ese comprobante con la tienda para confirmar que es
-        válido. Si no compras ni restauras {{ pro }}, la app no envía nada de esto.
+        Para enlazar tus compras, la app abre en ese servidor una <strong>sesión de
+        invitado</strong> la primera vez y guarda su clave en el dispositivo (en el llavero
+        en iOS; cifrada en Android). No lleva tu nombre, tu correo ni ningún identificador
+        del dispositivo; como en cualquier conexión, el servidor ve tu dirección IP. Nada
+        del tráfico capturado.
+      </p>
+      <p>
+        <strong>Si tienes {{ pro }} lo decide la tienda en tu dispositivo, no nuestro
+        servidor</strong>: si este no responde, {{ pro }} funciona igual. Si no compras ni
+        restauras {{ pro }}, la app no envía nada de esto.
       </p>
     </section>
 
@@ -285,8 +301,8 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
       <h2>12. Con quién se comparte</h2>
       <p>
         Con nadie: no vendemos ni cedemos los datos de compra del punto 11. Los únicos
-        terceros que intervienen son los ya nombrados: Apple o Google por la compra (a
-        quienes nuestro servidor consulta el comprobante) y el sistema operativo, y
+        terceros que intervienen son los ya nombrados: Apple o Google por la compra y el
+        sistema operativo, y
         Cloudflare si lanzas la prueba de velocidad. No usamos redes publicitarias, SDK de analítica ni
         servicios de terceros adicionales. Si conectas un agente de IA, el proveedor de su
         modelo no trabaja para nosotros: lo eliges tú y lo que reciba se rige por sus
