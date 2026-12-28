@@ -4,7 +4,7 @@ lang: en
 nav: privacy
 alternate: /privacidad.html
 title: Privacy Policy
-description: "What %APP% does with the traffic it captures, the local VPN, the certificate and permissions. No accounts, no analytics, no ads."
+description: "What %APP% does with the traffic it captures, the local VPN, the certificate and permissions. Optional account, no analytics, no ads."
 ---
 {%- assign app = site.app.name -%}
 {%- assign pro = site.app.pro -%}
@@ -20,9 +20,9 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
 
     <p class="lede">
       {{ app }} reads the traffic of the apps on your device to show it to you, and that
-      traffic <strong>never leaves your device</strong>. There are no accounts, the app
-      has no analytics or ads, and the only thing that reaches our server is your {{ pro }}
-      purchase, if you make one. This document explains it in detail, including what does
+      traffic <strong>never leaves your device</strong>. You can use {{ app }}
+      without an account. If you save one, we receive only what is needed for you to sign
+      in and get your purchase back. The app has no analytics or ads. This document explains it in detail, including what does
       touch the internet.
     </p>
 
@@ -39,6 +39,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
         <li><a href="#speed">The speed test</a></li>
         <li><a href="#crashes">Crash reports</a></li>
         <li><a href="#purchases">Purchases</a></li>
+        <li><a href="#account">The account, if you save one</a></li>
         <li><a href="#sharing">Who it is shared with</a></li>
         <li><a href="#retention">How long it is kept</a></li>
         <li><a href="#children">Children</a></li>
@@ -62,7 +63,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
       <h2>2. What we do not collect</h2>
       <p>To say it before anything else, {{ app }} does <strong>not</strong>:</p>
       <ul>
-        <li>ask for sign-up, email, phone number or password: there are no user accounts;</li>
+        <li>force you to sign up: you can use all of it without an account, email or password;</li>
         <li>send captured traffic, your rules or your exports to any server of ours;</li>
         <li>include analytics, advertising or attribution SDKs, or use advertising identifiers (no IDFA, no iOS tracking prompt);</li>
         <li>read your location, contacts, photos, camera or microphone;</li>
@@ -212,30 +213,49 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
       </ul>
       <p>
         Our server checks that receipt with the store to confirm it is valid. If you don't
-        buy {{ pro }}, the app sends none of this.
+        buy {{ pro }} or save an account, the app sends none of this.
+      </p>
+    </section>
+
+    <section id="account">
+      <h2>11. The account, if you save one</h2>
+      <p>The account is optional. If you save one, we receive:</p>
+      <ul>
+        <li><strong>With Google or Apple:</strong> that account's identifier, your email and, if you share it, your name. With Apple you can hide your email. We never receive your Google or Apple password. On Android you sign in with Google.</li>
+        <li><strong>With a code:</strong> we store your email and send you a one-time code.</li>
+        <li><strong>With a password, if you create one:</strong> we store only a protected version that cannot be read back.</li>
+        <li>Also the device's <strong>country</strong> and the app version.</li>
+      </ul>
+      <p>
+        We use this data so you can sign in, so your {{ pro }} works on your other devices
+        and to protect your account. We do not use it for advertising.
+      </p>
+      <p>
+        <strong>Your traffic, rules, certificates and exports never go to your account.</strong>
+        While you sign in with Google or Apple, those connections are not captured.
       </p>
     </section>
 
     <section id="sharing">
-      <h2>11. Who it is shared with</h2>
+      <h2>12. Who it is shared with</h2>
       <p>
-        No one: we do not sell or hand over the purchase data in section 10. The only third
+        No one: we do not sell or hand over the purchase data in section 10 or the account data in section 11. The only third
         parties involved are those already named: Apple or Google for purchases (whom our
-        server asks to check the receipt) and the operating system, and Cloudflare if you run the
+        server asks to check the receipt) or for signing in, if you use them, and the operating system, and Cloudflare if you run the
         speed test. We use no ad networks, analytics SDKs or additional third-party services.
       </p>
     </section>
 
     <section id="retention">
-      <h2>12. How long it is kept</h2>
+      <h2>13. How long it is kept</h2>
       <ul>
         <li><strong>Traffic, rules and crash reports:</strong> on your device, until you delete them or uninstall the app.</li>
-        <li><strong>On our systems:</strong> only the purchase data in section 10, while the subscription is active and for as long as legal and accounting obligations require. To ask us to delete it, email {{ co.email }}. If you email support, we keep the email as long as needed to help you.</li>
+        <li><strong>On our systems:</strong> your account data, until you delete the account, and the purchase data in section 10, while the subscription is active and for as long as legal and accounting obligations require. To ask us to delete it, email {{ co.email }}. If you email support, we keep the email as long as needed to help you.</li>
       </ul>
     </section>
 
     <section id="children">
-      <h2>13. Children</h2>
+      <h2>14. Children</h2>
       <p>
         {{ app }} is a tool for professionals, is not directed at children under 14, and does
         not knowingly collect data from them.
@@ -243,7 +263,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
     </section>
 
     <section id="rights">
-      <h2>14. Your rights</h2>
+      <h2>15. Your rights</h2>
       <p>
         Under Colombian Law 1581 of 2012 and its regulations, you have the right to know,
         update and correct your data, to be informed about its use, to file complaints with
@@ -252,8 +272,8 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
         the rights your law gives you.
       </p>
       <p>
-        In practice you exercise them yourself: we hold no data that identifies you, and
-        what the app stores is on your device, where you can view, export or delete it at
+        In practice you exercise them yourself: without an account we hold no data that identifies you;
+        if you save one, you can delete it from the app. And what the app stores is on your device, where you can view, export or delete it at
         any time. For anything else, write to
         <a href="mailto:{{ co.email }}">{{ co.email }}</a> and we will reply within the legal
         deadlines.
@@ -261,16 +281,17 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
     </section>
 
     <section id="delete">
-      <h2>15. How to delete everything</h2>
+      <h2>16. How to delete everything</h2>
       <ul>
         <li><strong>Captured traffic:</strong> Settings → Clear captured data.</li>
-        <li><strong>Everything in the app:</strong> uninstall it. There is no account to close because there never was one.</li>
+        <li><strong>Everything in the app:</strong> uninstall it.</li>
+        <li><strong>Your account:</strong> Settings → Account → Delete account. Your subscription is cancelled separately, in the store where you bought it.</li>
         <li><strong>The certificate:</strong> uninstalling the app does not remove it. On iPhone, <em>Settings → General → VPN &amp; Device Management → {{ app }} → Remove Profile</em>. On Android, <em>Settings → Security &amp; privacy → More security &amp; privacy → Encryption &amp; credentials → Trusted credentials → User</em>. Menu names may vary by manufacturer.</li>
       </ul>
     </section>
 
     <section id="changes">
-      <h2>16. Changes to this policy</h2>
+      <h2>17. Changes to this policy</h2>
       <p>
         If something relevant changes we will update this page and the date in the header.
         If the change affects what leaves the device, we will also announce it in the app
@@ -279,7 +300,7 @@ description: "What %APP% does with the traffic it captures, the local VPN, the c
     </section>
 
     <section id="contact">
-      <h2>17. Contact</h2>
+      <h2>18. Contact</h2>
       <p>
         {{ co.name }} · {{ co.country }}<br>
         <a href="mailto:{{ co.email }}">{{ co.email }}</a>

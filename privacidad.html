@@ -4,7 +4,7 @@ lang: es
 nav: privacy
 alternate: /en/privacy.html
 title: Política de privacidad
-description: "Qué hace %APP% con el tráfico que captura, la VPN local, el certificado y los permisos. Sin cuentas, sin analítica y sin publicidad."
+description: "Qué hace %APP% con el tráfico que captura, la VPN local, el certificado y los permisos. Cuenta opcional, sin analítica y sin publicidad."
 ---
 {%- assign app = site.app.name -%}
 {%- assign pro = site.app.pro -%}
@@ -20,9 +20,9 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
 
     <p class="lede">
       {{ app }} lee el tráfico de las apps de tu dispositivo para enseñártelo, y ese
-      tráfico <strong>no sale nunca de tu dispositivo</strong>. No hay cuentas, la app no
-      lleva analítica ni publicidad, y a nuestro servidor sólo llega la compra de
-      {{ pro }}, si la haces. Este documento lo cuenta con detalle, incluido lo que sí
+      tráfico <strong>no sale nunca de tu dispositivo</strong>. Puedes usar {{ app }}
+      sin cuenta. Si guardas una, recibimos sólo lo necesario para que entres y recuperes
+      tu compra. La app no lleva analítica ni publicidad. Este documento lo cuenta con detalle, incluido lo que sí
       toca internet.
     </p>
 
@@ -39,6 +39,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
         <li><a href="#velocidad">La prueba de velocidad</a></li>
         <li><a href="#fallos">Informes de fallo</a></li>
         <li><a href="#compras">Compras</a></li>
+        <li><a href="#cuenta">La cuenta, si guardas una</a></li>
         <li><a href="#terceros">Con quién se comparte</a></li>
         <li><a href="#conservacion">Cuánto se conserva</a></li>
         <li><a href="#menores">Menores de edad</a></li>
@@ -63,7 +64,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
       <h2>2. Lo que no recogemos</h2>
       <p>Para que quede dicho antes que nada, {{ app }} <strong>no</strong>:</p>
       <ul>
-        <li>pide registro, correo, teléfono ni contraseña: no hay cuentas de usuario;</li>
+        <li>te obliga a registrarte: puedes usarla entera sin cuenta, sin correo ni contraseña;</li>
         <li>manda el tráfico capturado, tus reglas ni tus exportaciones a ningún servidor nuestro;</li>
         <li>lleva SDK de analítica, de publicidad ni de atribución, ni usa identificadores publicitarios (no hay IDFA ni aviso de rastreo de iOS);</li>
         <li>lee tu ubicación, tus contactos, tus fotos, tu cámara ni tu micrófono;</li>
@@ -214,31 +215,51 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
       </ul>
       <p>
         Nuestro servidor consulta ese comprobante con la tienda para confirmar que es
-        válido. Si no compras {{ pro }}, la app no envía nada de esto.
+        válido. Si no compras {{ pro }} ni guardas una
+        cuenta, la app no envía nada de esto.
+      </p>
+    </section>
+
+    <section id="cuenta">
+      <h2>11. La cuenta, si guardas una</h2>
+      <p>La cuenta es opcional. Si la guardas, recibimos:</p>
+      <ul>
+        <li><strong>Con Google o Apple:</strong> el identificador de esa cuenta, tu correo y, si lo compartes, tu nombre. Con Apple puedes ocultar tu correo. No recibimos tu contraseña de Google ni de Apple. En Android el ingreso es con Google.</li>
+        <li><strong>Con un código:</strong> guardamos tu correo y te enviamos un código de un solo uso.</li>
+        <li><strong>Con contraseña, si creas una:</strong> guardamos sólo una versión protegida que no permite leerla.</li>
+        <li>También el <strong>país</strong> del dispositivo y la versión de la app.</li>
+      </ul>
+      <p>
+        Usamos estos datos para que entres, para que tu {{ pro }} valga en tus otros
+        dispositivos y para proteger tu cuenta. No los usamos para publicidad.
+      </p>
+      <p>
+        <strong>Tu tráfico, tus reglas, tus certificados y tus exportaciones nunca van a tu
+        cuenta.</strong> Mientras entras con Google o Apple, esas conexiones no se capturan.
       </p>
     </section>
 
     <section id="terceros">
-      <h2>11. Con quién se comparte</h2>
+      <h2>12. Con quién se comparte</h2>
       <p>
-        Con nadie: no vendemos ni cedemos los datos de compra del punto 10. Los únicos
+        Con nadie: no vendemos ni cedemos los datos de compra del punto 10 ni los de la cuenta del punto 11. Los únicos
         terceros que intervienen son los ya nombrados: Apple o Google por la compra (a
-        quienes nuestro servidor consulta el comprobante) y el sistema operativo, y
+        quienes nuestro servidor consulta el comprobante) o por el ingreso, si entras con ellos, y el sistema operativo, y
         Cloudflare si lanzas la prueba de velocidad. No usamos redes publicitarias, SDK de analítica ni
         servicios de terceros adicionales.
       </p>
     </section>
 
     <section id="conservacion">
-      <h2>12. Cuánto se conserva</h2>
+      <h2>13. Cuánto se conserva</h2>
       <ul>
         <li><strong>El tráfico, las reglas y los informes de fallo:</strong> en tu dispositivo, hasta que los borres o desinstales la app.</li>
-        <li><strong>En nuestros sistemas:</strong> sólo los datos de compra del punto 10, mientras la suscripción esté vigente y el tiempo que exijan las obligaciones legales y contables. Para pedir que los borremos, escríbenos a {{ co.email }}. Si nos escribes a soporte, conservamos el correo el tiempo necesario para atenderte.</li>
+        <li><strong>En nuestros sistemas:</strong> los datos de tu cuenta, hasta que la elimines, y los de compra del punto 10, mientras la suscripción esté vigente y el tiempo que exijan las obligaciones legales y contables. Para pedir que los borremos, escríbenos a {{ co.email }}. Si nos escribes a soporte, conservamos el correo el tiempo necesario para atenderte.</li>
       </ul>
     </section>
 
     <section id="menores">
-      <h2>13. Menores de edad</h2>
+      <h2>14. Menores de edad</h2>
       <p>
         {{ app }} es una herramienta para profesionales y no está dirigida a menores de
         14 años, ni recoge a sabiendas datos de ellos.
@@ -246,7 +267,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
     </section>
 
     <section id="derechos">
-      <h2>14. Tus derechos</h2>
+      <h2>15. Tus derechos</h2>
       <p>
         Conforme a la Ley 1581 de 2012 y sus normas reglamentarias, tienes derecho a
         conocer, actualizar y rectificar tus datos, a ser informado sobre su uso, a
@@ -255,8 +276,8 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
         —por ejemplo, en la Unión Europea—, tienes además los derechos que te dé tu ley.
       </p>
       <p>
-        En la práctica los ejerces tú directamente: no tenemos datos que te
-        identifiquen, y lo que la app guarda está en tu dispositivo, donde puedes verlo,
+        En la práctica los ejerces tú directamente: sin cuenta no tenemos datos que te
+        identifiquen; si guardas una, puedes eliminarla desde la app. Y lo que la app guarda está en tu dispositivo, donde puedes verlo,
         exportarlo o borrarlo cuando quieras. Para cualquier otra cosa, escríbenos a
         <a href="mailto:{{ co.email }}">{{ co.email }}</a> y responderemos dentro de los
         plazos legales.
@@ -264,16 +285,17 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
     </section>
 
     <section id="borrar">
-      <h2>15. Cómo borrarlo todo</h2>
+      <h2>16. Cómo borrarlo todo</h2>
       <ul>
         <li><strong>El tráfico capturado:</strong> Ajustes → Borrar lo capturado.</li>
-        <li><strong>Todo lo de la app:</strong> desinstálala. No hay cuenta que cerrar porque nunca hubo una.</li>
+        <li><strong>Todo lo de la app:</strong> desinstálala.</li>
+        <li><strong>Tu cuenta:</strong> Ajustes → Cuenta → Eliminar cuenta. Tu suscripción se cancela aparte, en la tienda donde la compraste.</li>
         <li><strong>El certificado:</strong> desinstalar la app no lo quita. En iPhone, <em>Ajustes → General → VPN y gestión de dispositivos → {{ app }} → Eliminar perfil</em>. En Android, <em>Ajustes → Seguridad y privacidad → Más ajustes de seguridad → Cifrado y credenciales → Credenciales de confianza → Usuario</em>. El nombre exacto de cada menú puede cambiar según el fabricante.</li>
       </ul>
     </section>
 
     <section id="cambios">
-      <h2>16. Cambios en esta política</h2>
+      <h2>17. Cambios en esta política</h2>
       <p>
         Si cambia algo relevante actualizaremos esta página y la fecha del encabezado.
         Si el cambio afecta a lo que sale del dispositivo, lo avisaremos también dentro
@@ -282,7 +304,7 @@ description: "Qué hace %APP% con el tráfico que captura, la VPN local, el cert
     </section>
 
     <section id="contacto">
-      <h2>17. Contacto</h2>
+      <h2>18. Contacto</h2>
       <p>
         {{ co.name }} · {{ co.country }}<br>
         <a href="mailto:{{ co.email }}">{{ co.email }}</a>
