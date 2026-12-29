@@ -23,9 +23,12 @@ todas las páginas los leen.
 _config.yml           nombre de la app, empresa, correo, fecha de vigencia, URL
 _data/plans.yml       los tres planes de Pro y la prueba gratis
 _data/free_tier.yml   lo que entra gratis
+_data/tools.yml       las nueve herramientas del abanico de la portada
 _data/nav.yml         textos de la barra en cada idioma
 _layouts/default.html cabecera, barra y pie de todas las páginas
 _includes/plans.html  las tarjetas de planes
+_includes/tool-stack.html + assets/tool-stack.js   el abanico de herramientas y su detalle
+_includes/tool-art/   la ilustración de cada herramienta (SVG, datos de ejemplo)
 
 index.html  privacidad.html  terminos.html  soporte.html          ← español
 en/index.html  en/privacy.html  en/terms.html  en/support.html    ← inglés
